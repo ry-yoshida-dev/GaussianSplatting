@@ -17,19 +17,21 @@ Details are in [src/gaussian_splatting/](./src/gaussian_splatting/README.md).
 
 ## Installation
 
-It needs an Apple Silicon Mac with macOS 14 or later, Python 3.12 or 3.13, and the Command Line Tools of Xcode (`xcode-select --install`), which compile the renderer on its first use. From a clone:
+It needs an Apple Silicon Mac with macOS 14 or later, Python 3.12 or 3.13, and the Command Line Tools of Xcode (`xcode-select --install`), which compile the renderer on its first use.
 
 ```bash
-uv sync
+uv pip install gaussian-splatting --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
 ```
+
+Use `uv`, not `pip`, which can take packages of the same names from PyPI.
 
 ## Usage
 
 Train on the undistorted images and model of COLMAP (`images/` and `sparse/0/`), and render the result from its cameras:
 
 ```bash
-uv run splat-train scene/ --preset metal_gauss/fast --output scene.ply
-uv run splat-render scene.ply scene/ --output-directory renders
+splat-train scene/ --preset metal_gauss/fast --output scene.ply
+splat-render scene.ply scene/ --output-directory renders
 ```
 
 `--list-presets` shows the presets, and `--config` takes an edited copy of one. The same in Python:
