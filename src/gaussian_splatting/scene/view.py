@@ -1,8 +1,10 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Self
 
 import numpy as np
 from array_type import UInt8Array
 from camera_parameter import CameraModel, SingleCameraParameter
+from PIL import Image
 from rotation import SingleRotation
 
 from .pinhole_parameters import pinhole_parameters
@@ -41,3 +43,22 @@ class SplattingView[M: CameraModel, R: SingleRotation]:
                 + f"got {self.image.dtype} {self.image.shape}"
             )
         pinhole_parameters(self.camera)
+
+    def resize(self, size: tuple[int, int]) -> Self:
+        """
+        Resize the image together with its camera.
+
+        Parameters
+        ----------
+        size : tuple[int, int]
+            Width and height in pixels. Another aspect ratio stretches the image, which the focal lengths follow.
+
+        Returns
+        -------
+        Self
+            The same view at that size, or itself if it has it.
+        """
+        if size == (self.image.shape[1], self.image.shape[0]):
+            return self
+        resized: Image.Image = Image.fromarray(self.image).resize(size, Image.Resampling.LANCZOS)
+        return replace(self, image=np.array(resized, dtype=np.uint8), camera=self.camera.resize(size))

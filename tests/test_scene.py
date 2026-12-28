@@ -47,6 +47,19 @@ def test_reading_reduces_images_with_their_cameras(
     )
 
 
+def test_a_stretched_view_shows_points_at_the_stretched_pixels(
+    scene: SplattingScene[PinholeCameraModel, RotationMatrix],
+) -> None:
+    view: SplattingView[PinholeCameraModel, RotationMatrix] = scene.views[0]
+    stretched: SplattingView[PinholeCameraModel, RotationMatrix] = view.resize((320, 180))
+    assert stretched.image.shape == (180, 320, 3)
+    np.testing.assert_allclose(
+        pinhole_parameters(stretched.camera),
+        np.array(pinhole_parameters(view.camera)) * np.array([2.0, 1.5, 2.0, 1.5]),
+    )
+    assert view.resize((view.image.shape[1], view.image.shape[0])) is view
+
+
 def test_missing_folder_is_reported(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         ColmapFolder(tmp_path / "nowhere").read()

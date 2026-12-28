@@ -11,6 +11,7 @@ import gaussian_splatting
 from gaussian_splatting import TRAINING_PRESETS, GaussianTrainer, TrainingBackend, TrainingSettings
 from gaussian_splatting.backends.metal_gauss import MetalGaussParameters, MetalGaussTrainer
 from gaussian_splatting.backends.msplat import MsplatParameters, MsplatTrainer
+from gaussian_splatting.backends.msplat.image_size import trainable_image_size
 
 
 @pytest.mark.parametrize("name", TRAINING_PRESETS.names())
@@ -52,3 +53,18 @@ def test_hydra_composes_a_preset(tmp_path: Path) -> None:
     settings: TrainingSettings = DictConfigHandler(cfg=config).build_dataclass(TrainingSettings, key="training")
     assert settings.backend is TrainingBackend.METAL_GAUSS
     assert settings.parameters["seed"] == 4
+
+
+@pytest.mark.parametrize("halving_count", [0, 1, 2])
+@pytest.mark.parametrize("size", [(160, 120), (1297, 840), (840, 1297), (1600, 1067), (4000, 300), (6000, 4000)])
+def test_msplat_trains_on_whole_tiles_and_enough_of_them(size: tuple[int, int], halving_count: int) -> None:
+    width, height = trainable_image_size(*size, halving_count)
+    unit: int = 16 * 2**halving_count
+    assert width % unit == height % unit == 0
+    assert (width // unit) * (height // unit) >= 400
+    if size[0] * size[1] >= 400 * unit**2:
+        assert abs(width - size[0]) <= unit and abs(height - size[1]) <= unit
+
+
+def test_msplat_keeps_a_size_it_can_train_on() -> None:
+    assert trainable_image_size(1600, 1088, 2) == (1600, 1088)

@@ -1,12 +1,16 @@
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Self, override
 
 import msplat
+from camera_parameter import CameraModel
 from dataclass_initializer import DataclassInitializer
+from rotation import SingleRotation
 
-from ...scene import ColmapFolder
+from ...scene import ColmapFolder, SplattingScene
 from ..trainer import GaussianTrainer
+from .image_size import trainable_image_size
 from .parameters import MsplatParameters
 
 
@@ -27,6 +31,18 @@ class MsplatTrainer(GaussianTrainer):
     @override
     def from_parameters(cls, parameters: Mapping[str, object | None]) -> Self:
         return cls(DataclassInitializer.build(MsplatParameters, dict(parameters)))
+
+    @override
+    def _prepare[M: CameraModel, R: SingleRotation](self, scene: SplattingScene[M, R]) -> SplattingScene[M, R]:
+        return replace(
+            scene,
+            views=tuple(
+                view.resize(
+                    trainable_image_size(view.image.shape[1], view.image.shape[0], self.parameters.halving_count)
+                )
+                for view in scene.views
+            ),
+        )
 
     @override
     def _run(self, folder: ColmapFolder, output_path: Path) -> None:

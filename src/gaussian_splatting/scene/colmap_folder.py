@@ -79,12 +79,13 @@ class ColmapFolder:
                 image: Image.Image = file.convert("RGB")
             if image.size != tuple(camera.intrinsic.image_size.tolist()):
                 raise ValueError(f"{name}: {image.size} is not the size of its camera, {camera.intrinsic.image_size}.")
+            view: SplattingView[CameraModel, SingleRotation] = SplattingView(
+                name=name, image=np.array(image, dtype=np.uint8), camera=camera
+            )
             if maximum_image_side is not None and max(image.size) > maximum_image_side:
                 ratio: float = maximum_image_side / max(image.size)
-                size: tuple[int, int] = (max(1, round(image.width * ratio)), max(1, round(image.height * ratio)))
-                image = image.resize(size, Image.Resampling.LANCZOS)
-                camera = camera.resize(size)
-            views.append(SplattingView(name=name, image=np.array(image, dtype=np.uint8), camera=camera))
+                view = view.resize((max(1, round(image.width * ratio)), max(1, round(image.height * ratio))))
+            views.append(view)
         return SplattingScene(views=tuple(views), points=self._read_points())
 
     def read_cameras(self) -> dict[str, SingleCameraParameter[CameraModel, SingleRotation]]:
