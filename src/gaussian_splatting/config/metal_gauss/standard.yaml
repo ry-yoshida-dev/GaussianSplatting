@@ -1,0 +1,8 @@
+training:
+  backend: metal_gauss
+  parameters:
+    step_count: 7000
+    maximum_gaussian_count: null
+    halving_count: 2
+    is_smoothing_filtered: false
+    seed: 0

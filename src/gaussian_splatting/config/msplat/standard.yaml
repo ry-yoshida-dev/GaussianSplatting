@@ -1,0 +1,11 @@
+training:
+  backend: msplat
+  parameters:
+    step_count: 7000
+    spherical_harmonics_degree: 3
+    halving_count: 2
+    resolution_step_count: 2000
+    ssim_weight: 0.2
+    densification_step_count: 100
+    densification_gradient: 0.0002
+    background_color: [0.0, 0.0, 0.0]
