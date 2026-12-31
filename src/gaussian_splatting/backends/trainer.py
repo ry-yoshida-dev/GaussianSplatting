@@ -60,7 +60,7 @@ class GaussianTrainer(ABC):
         RuntimeError
             If the engine fails.
         """
-        normalization: SceneNormalization = SceneNormalization.of(scene)
+        normalization: SceneNormalization = SceneNormalization.from_scene(scene)
         with TemporaryDirectory(prefix="gaussian_splatting_") as directory:
             folder: ColmapFolder = ColmapFolder(Path(directory))
             folder.write(self._prepare(normalization.normalize(scene)))

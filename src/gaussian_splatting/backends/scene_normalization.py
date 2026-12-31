@@ -36,7 +36,7 @@ class SceneNormalization:
     scale: float
 
     @classmethod
-    def of[M: CameraModel, R: SingleRotation](cls, scene: SplattingScene[M, R]) -> Self:
+    def from_scene[M: CameraModel, R: SingleRotation](cls, scene: SplattingScene[M, R]) -> Self:
         """
         Choose the frame for a scene.
 

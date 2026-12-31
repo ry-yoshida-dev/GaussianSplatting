@@ -47,7 +47,7 @@ def test_normalization_keeps_the_images_and_is_undone() -> None:
     scene: SplattingScene[PinholeCameraModel, RotationMatrix] = TexturedScene(
         offset=(4e5, 3.9e6, 80.0), scale=200.0
     ).build()
-    normalization: SceneNormalization = SceneNormalization.of(scene)
+    normalization: SceneNormalization = SceneNormalization.from_scene(scene)
     normalized: SplattingScene[PinholeCameraModel, RotationMatrix] = normalization.normalize(scene)
     for index, (before, after) in enumerate(zip(scene.views, normalized.views, strict=True)):
         seen: slice = slice(800 * index, 800 * (index + 1))
