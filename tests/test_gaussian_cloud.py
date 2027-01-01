@@ -48,6 +48,20 @@ def test_cloud_refuses_arrays_that_do_not_fit() -> None:
         replace(cloud, spherical_harmonics=cloud.spherical_harmonics[:, :3])
 
 
+@pytest.mark.parametrize("degree", [0, 3])
+def test_ply_without_gaussians(degree: int, tmp_path: Path) -> None:
+    empty: GaussianCloud = GaussianCloud(
+        positions=np.empty((0, 3)),
+        rotations=np.empty((0, 4), dtype=np.float32),
+        log_scales=np.empty((0, 3), dtype=np.float32),
+        opacity_logits=np.empty(0, dtype=np.float32),
+        spherical_harmonics=np.empty((0, (degree + 1) ** 2, 3), dtype=np.float32),
+    )
+    empty.write_ply(tmp_path / "cloud.ply")
+    result: GaussianCloud = GaussianCloud.read_ply(tmp_path / "cloud.ply")
+    assert (len(result), result.spherical_harmonics_degree) == (0, degree)
+
+
 def write_text_ply(path: Path, names: Sequence[str]) -> None:
     """Write a PLY file of one vertex that has the index of a property as its value."""
     header: list[str] = ["ply", "format ascii 1.0", "element vertex 1", *(f"property float {name}" for name in names)]

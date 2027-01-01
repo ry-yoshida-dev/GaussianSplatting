@@ -118,7 +118,8 @@ class GaussianCloud:
             File to write; its folder is created.
         """
         count: int = len(self)
-        higher: Float32Array = self.spherical_harmonics[:, 1:].transpose(0, 2, 1).reshape(count, -1)
+        higher_count: int = 3 * (self.spherical_harmonics.shape[1] - 1)
+        higher: Float32Array = self.spherical_harmonics[:, 1:].transpose(0, 2, 1).reshape(count, higher_count)
         columns: dict[str, Float64Array | Float32Array] = {
             **{name: self.positions[:, axis] for axis, name in enumerate("xyz")},
             **{f"f_dc_{channel}": self.spherical_harmonics[:, 0, channel] for channel in range(3)},
