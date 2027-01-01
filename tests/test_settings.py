@@ -42,6 +42,39 @@ def test_unknown_and_invalid_parameters_are_refused() -> None:
         MetalGaussParameters(maximum_gaussian_count=10)
 
 
+@pytest.mark.parametrize("name", ["step_count", "resolution_step_count", "densification_step_count"])
+def test_msplat_step_counts_are_positive(name: str) -> None:
+    parameters: dict[str, object | None] = {"halving_count": 0, name: 1}
+    GaussianTrainer.load(TrainingSettings(backend=TrainingBackend.MSPLAT, parameters=parameters))
+    with pytest.raises(ValueError, match="step counts"):
+        GaussianTrainer.load(TrainingSettings(backend=TrainingBackend.MSPLAT, parameters={**parameters, name: 0}))
+
+
+@pytest.mark.parametrize(
+    ("backend", "name", "allowed", "refused"),
+    [
+        (TrainingBackend.MSPLAT, "spherical_harmonics_degree", (0, 3), (-1, 4)),
+        (TrainingBackend.MSPLAT, "halving_count", (0, 3), (-1, 4)),
+        (TrainingBackend.MSPLAT, "ssim_weight", (0.0, 1.0), (-0.1, 1.1)),
+        (TrainingBackend.MSPLAT, "densification_gradient", (1e-9,), (0.0, float("nan"))),
+        (TrainingBackend.MSPLAT, "background_color", ([0.0, 0.5, 1.0],), ([0.0, 0.0, 1.1], [-0.1, 0.0, 0.0])),
+        (TrainingBackend.METAL_GAUSS, "step_count", (1,), (0,)),
+        (TrainingBackend.METAL_GAUSS, "maximum_gaussian_count", (None, 1000), (999,)),
+        (TrainingBackend.METAL_GAUSS, "halving_count", (0,), (-1,)),
+        (TrainingBackend.METAL_GAUSS, "seed", (0,), (-1,)),
+    ],
+)
+def test_limits_of_the_parameters(
+    backend: TrainingBackend, name: str, allowed: tuple[object, ...], refused: tuple[object, ...]
+) -> None:
+    for value in allowed:
+        GaussianTrainer.load(TrainingSettings(backend=backend, parameters={name: value}))
+    for value in refused:
+        # Four halvings of 2000 steps each would end after the 7000 steps of the training.
+        with pytest.raises(ValueError, match=f"{name}|resolution is full"):
+            GaussianTrainer.load(TrainingSettings(backend=backend, parameters={name: value}))
+
+
 def test_hydra_composes_a_preset(tmp_path: Path) -> None:
     (tmp_path / "config.yaml").write_text(
         "defaults:\n  - config@_global_: metal_gauss/fast\n  - _self_\n"
@@ -64,6 +97,11 @@ def test_msplat_trains_on_whole_tiles_and_enough_of_them(size: tuple[int, int], 
     assert (width // unit) * (height // unit) >= 400
     if size[0] * size[1] >= 400 * unit**2:
         assert abs(width - size[0]) <= unit and abs(height - size[1]) <= unit
+
+
+def test_msplat_rounds_large_sizes_to_the_nearest_tile() -> None:
+    # 1297 / 16 = 81.06 and 841 / 16 = 52.56.
+    assert trainable_image_size(1297, 841, 0) == (81 * 16, 53 * 16)
 
 
 def test_msplat_keeps_a_size_it_can_train_on() -> None:
