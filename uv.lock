@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.12, <3.14"
 
 [options]
-exclude-newer = "2026-12-22T23:15:16.020937Z"
+exclude-newer = "2026-12-25T08:28:18.983651Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -93,7 +93,7 @@ wheels = [
 
 [[package]]
 name = "camera-parameter"
-version = "0.3.2"
+version = "0.4.1"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
@@ -102,9 +102,9 @@ dependencies = [
     { name = "numpy" },
     { name = "rotation" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/CameraParameter/releases/download/v0.3.2/camera_parameter-0.3.2.tar.gz", hash = "sha256:1b0fce3033522df5a7947fb65cc0cf63642369dd31e8fa2e0898efa70bb66f4e" }
+sdist = { url = "https://github.com/ry-yoshida-dev/CameraParameter/releases/download/v0.4.1/camera_parameter-0.4.1.tar.gz", hash = "sha256:17fa43911be0946a28729eb18df8ad085d278bd13046e464c0afb56e4e8e88c0" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/CameraParameter/releases/download/v0.3.2/camera_parameter-0.3.2-py3-none-any.whl", hash = "sha256:ac5c2a52436f86de625042fb703a3802040885b8936c97e760528ce5c93653d4" },
+    { url = "https://github.com/ry-yoshida-dev/CameraParameter/releases/download/v0.4.1/camera_parameter-0.4.1-py3-none-any.whl", hash = "sha256:9d86083475bbf92cd7d23e4a6a49e60047995be18e54d00cd90a79f41b3b6d70" },
 ]
 
 [[package]]
@@ -200,15 +200,16 @@ wheels = [
 
 [[package]]
 name = "dictconfig-handler"
-version = "0.3.0"
+version = "0.3.1"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "dataclass-initializer" },
     { name = "omegaconf" },
+    { name = "pyyaml" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/DictConfigHandler/releases/download/v0.3.0/dictconfig_handler-0.3.0.tar.gz", hash = "sha256:018ffc64389a24227628cfa4d2f024547a29c8c2883cf9ee1a9555c9cf748455" }
+sdist = { url = "https://github.com/ry-yoshida-dev/DictConfigHandler/releases/download/v0.3.1/dictconfig_handler-0.3.1.tar.gz", hash = "sha256:ec5b3921c42368fcc2ee2f8202f9132c7b4dd5c3bc95f88cf07619647a358405" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/DictConfigHandler/releases/download/v0.3.0/dictconfig_handler-0.3.0-py3-none-any.whl", hash = "sha256:4cc0211afc3d991b37820dc59b4f5b8b8fa91cedebe3dd36312e158c0d2c478d" },
+    { url = "https://github.com/ry-yoshida-dev/DictConfigHandler/releases/download/v0.3.1/dictconfig_handler-0.3.1-py3-none-any.whl", hash = "sha256:e32600cc79dd832737a85e786ba1a008c8fe549527e2a1fd6b780c8ecb0e0fa5" },
 ]
 
 [[package]]
@@ -286,7 +287,7 @@ dev = [
 
 [[package]]
 name = "handedness-rotation"
-version = "0.1.1"
+version = "0.1.2"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
@@ -296,9 +297,9 @@ dependencies = [
     { name = "scipy" },
     { name = "units" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/HandednessRotation/releases/download/v0.1.1/handedness_rotation-0.1.1.tar.gz", hash = "sha256:f14e893ef20646508fe77398d838dd2349e80d0ef77105847707ceaa590c2c9d" }
+sdist = { url = "https://github.com/ry-yoshida-dev/HandednessRotation/releases/download/v0.1.2/handedness_rotation-0.1.2.tar.gz", hash = "sha256:3d70f55e6c7912e842768880b23c038546b4f4148379474837b49932e9223095" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/HandednessRotation/releases/download/v0.1.1/handedness_rotation-0.1.1-py3-none-any.whl", hash = "sha256:0a57cd3b590eeb498eebbe6c81f0cc5cd1ae8a5ef7640e9eac7cb13ea4f73cd8" },
+    { url = "https://github.com/ry-yoshida-dev/HandednessRotation/releases/download/v0.1.2/handedness_rotation-0.1.2-py3-none-any.whl", hash = "sha256:e9df9a4e3638d0d37ebf9aa3283e5a734345177e1d9957ec344b085b90034cba" },
 ]
 
 [[package]]
@@ -873,15 +874,15 @@ wheels = [
 
 [[package]]
 name = "rotation"
-version = "0.3.0"
+version = "0.4.1"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
     { name = "numpy" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.3.0/rotation-0.3.0.tar.gz", hash = "sha256:b7f61b42f99c1917eb0ec22ff02e2ff22e1d43bc661531b7d617cf3d678d9c89" }
+sdist = { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.4.1/rotation-0.4.1.tar.gz", hash = "sha256:06b3d31dd2ea57d46064f2b8e2a79ea52194a48a93b6145e80423c5013d5e1bc" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.3.0/rotation-0.3.0-py3-none-any.whl", hash = "sha256:732d95bf165f43c8f0e96954f64b5a35e20762971331e2cbea350155bbe30878" },
+    { url = "https://github.com/ry-yoshida-dev/Rotation/releases/download/v0.4.1/rotation-0.4.1-py3-none-any.whl", hash = "sha256:f3d9db7787f7826e0cebbd4daabf02c54454a07bf583ad33b14d6bbf8a8f5e1d" },
 ]
 
 [[package]]
